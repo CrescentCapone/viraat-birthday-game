@@ -2,30 +2,38 @@ const $ = id => document.getElementById(id);
 const screens = ["title-screen","wishes-screen","story-screen","quiz-screen","result-screen"];
 const ASSET = "assets/";
 let bank=[], wishes=[], story=[], wishesPageIndex=0;
-let sceneIndex=0, dialogueIndex=0, questionIndex=0, activeSongs=[], currentSong=null;
+let sceneIndex=0, dialogueIndex=0, dialogueQueue=[], postChallengeAction=null, questionIndex=0, activeSongs=[], currentSong=null;
 let timerId=null, timerRemaining=20, questionMode="artist", questionResolved=false, secondChanceArmed=false;
-let questionToken=0, questionTransitionId=null;
+let questionToken=0, questionTransitionId=null, timerDeadline=0;
 let correctSongIds=new Set(), skillBindings={}, skillUsedThisAttempt=new Set(), retryLockedSkills=new Set(), challengeAttempt=0;
 let bonusMode=false, mainComplete=false, audioStopAt=0;
 
 function showScreen(id){ screens.forEach(s=>$(s).classList.toggle("active",s===id)); }
 function shuffle(list){ const a=[...list]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-function stopTimer(){ if(timerId!==null){clearInterval(timerId);timerId=null;} }
+function stopTimer(){
+ if(timerId!==null){clearInterval(timerId);timerId=null;}
+ timerDeadline=0;
+}
 function stopAudio(){
  const a=$("quiz-audio");
  a.pause();
  a.onloadedmetadata=null;a.oncanplay=null;a.onseeked=null;a.ontimeupdate=null;a.onerror=null;
- const fallback=$("audio-start-button");
- if(fallback)fallback.remove();
+ const startButton=$("audio-start-button");
+ if(startButton)startButton.remove();
+ a.removeAttribute("src");
+ a.load();
 }
 function startQuestionTimer(token){
  stopTimer();
+ const duration=bonusMode?10:20;
+ timerDeadline=Date.now()+duration*1000;
  timerId=setInterval(()=>{
   if(token!==questionToken||questionResolved){stopTimer();return;}
-  timerRemaining=Math.max(0,timerRemaining-1);
-  $("quiz-timer").textContent=timerRemaining;
-  if(timerRemaining===0)resolveQuestion(false,"Time's up!");
- },1000);
+  const left=Math.max(0,Math.ceil((timerDeadline-Date.now())/1000));
+  timerRemaining=left;
+  $("quiz-timer").textContent=left;
+  if(left<=0)resolveQuestion(false,"Time's up!");
+ },200);
 }
 function mainScore(){return bank.filter(s=>s.challenge==="main"&&correctSongIds.has(s.id)).length;}
 function bonusScore(){return bank.filter(s=>s.challenge==="bonus"&&correctSongIds.has(s.id)).length;}
@@ -60,27 +68,57 @@ document.querySelectorAll("[data-screen]").forEach(b=>b.onclick=()=>showScreen(b
 function resetGame(){
  stopTimer();stopAudio();
  if(questionTransitionId!==null){clearTimeout(questionTransitionId);questionTransitionId=null;}
- questionToken++;sceneIndex=0;dialogueIndex=0;questionIndex=0;correctSongIds=new Set();
- $("quiz-screen").style.backgroundImage="";$("quiz-screen").classList.remove("bonus-challenge","final-challenge");
+ questionToken++;sceneIndex=0;dialogueIndex=0;dialogueQueue=[];postChallengeAction=null;questionIndex=0;correctSongIds=new Set();
  skillBindings={};skillUsedThisAttempt=new Set();retryLockedSkills=new Set();challengeAttempt=0;bonusMode=false;mainComplete=false;
- $("dialogue-next").textContent="Continue ▼";$("dialogue-next").onclick=advanceDialogue;
+ $("dialogue-next").hidden=false;$("dialogue-next").hidden=false;$("dialogue-next").textContent="Continue ▼";$("dialogue-next").onclick=advanceDialogue;
+ $("quiz-screen").style.backgroundImage="";$("quiz-character").hidden=true;$("epilogue-actions").innerHTML="";
  startScene();
 }
 $("play-button").onclick=resetGame;
 $("replay-game").onclick=resetGame;
 
 function startScene(){
- const scene=story[sceneIndex];dialogueIndex=0;skillUsedThisAttempt=new Set();
+ const scene=story[sceneIndex];dialogueIndex=0;dialogueQueue=[...(scene.lines||[])];postChallengeAction=null;skillUsedThisAttempt=new Set();
  $("scene-label").textContent=`SCENE ${sceneIndex+1} · ${scene.id}`;
  $("stage").style.backgroundImage=`url("${scene.background}")`;
  $("stage").innerHTML=`<img class="character" src="${scene.character}" alt="${scene.id}">`;
- $("dialogue-next").textContent="Continue ▼";$("dialogue-next").onclick=advanceDialogue;
+ $("dialogue-next").hidden=false;$("dialogue-next").textContent="Continue ▼";$("dialogue-next").onclick=advanceDialogue;
  showScreen("story-screen");showDialogue();
 }
 function showDialogue(){
- const lines=story[sceneIndex].lines;
- if(dialogueIndex>=lines.length){startChallenge();return;}
- $("speaker").textContent=lines[dialogueIndex][0];$("dialogue-text").textContent=lines[dialogueIndex][1];
+ if(dialogueIndex>=dialogueQueue.length){
+  if(postChallengeAction==="retry"){postChallengeAction=null;startScene();return;}
+  if(postChallengeAction==="next"){
+   postChallengeAction=null;
+   if(sceneIndex<story.length-1){sceneIndex++;startScene();}
+   else offerBonus();
+   return;
+  }
+  startChallenge();return;
+ }
+ const entry=dialogueQueue[dialogueIndex];
+ const choiceArea=$("dialogue-options");
+ choiceArea.innerHTML="";
+ if(entry&&typeof entry==="object"&&!Array.isArray(entry)&&entry.type==="choice"){
+  $("speaker").textContent=entry.speaker||"Choice";
+  $("dialogue-text").textContent=entry.prompt;
+  $("dialogue-next").hidden=true;
+  entry.options.forEach(option=>{
+   const b=document.createElement("button");b.className="choice-button";b.textContent=option.label;
+   b.onclick=()=>{
+    const insert=[...(option.lines||[])];
+    if(option.repeatChoice)insert.push(entry);
+    dialogueQueue.splice(dialogueIndex+1,0,...insert);
+    dialogueIndex++;
+    $("dialogue-next").hidden=false;
+    showDialogue();
+   };
+   choiceArea.append(b);
+  });
+  return;
+ }
+ $("dialogue-next").hidden=false;
+ $("speaker").textContent=entry[0];$("dialogue-text").textContent=entry[1];
 }
 function advanceDialogue(){dialogueIndex++;showDialogue();}
 $("dialogue-next").onclick=advanceDialogue;
@@ -137,7 +175,8 @@ function activateSkill(id,button){
   secondChanceArmed=true;notice="unfeigned-n — Nah, I'd win activated. If your first choice is wrong, you may choose once more.";
  }
  if(notice){
-  const item=document.createElement("p");item.className="skill-notice";item.textContent=notice;$("skill-log").append(item);
+  const item=document.createElement("p");item.className="skill-notice";item.textContent=notice;
+  $("skill-log").append(item);
  }
 }
 function loadQuestion(){
@@ -148,7 +187,6 @@ function loadQuestion(){
  if(questionIndex>=activeSongs.length){finishChallenge();return;}
  currentSong=activeSongs[questionIndex];questionResolved=false;secondChanceArmed=false;
  questionMode=Math.random()<0.5?"artist":"title";
- const answer=questionMode==="artist"?currentSong.artist_credit:currentSong.title;
  const pool=questionMode==="artist"?currentSong.artist_options_pool:currentSong.title_options_pool;
  $("quiz-challenge").textContent=bonusMode?"BONUS CHALLENGE":`CHALLENGE ${sceneIndex+1} · ${story[sceneIndex].id}`;
  $("quiz-progress").textContent=`Question ${questionIndex+1} / ${activeSongs.length}`;
@@ -166,10 +204,11 @@ function loadQuestion(){
  const activeScene=story[sceneIndex];
  const characterPath=bonusMode?"assets/Characters/M1KAS_YUR1.webp":activeScene.character;
  const backgroundPath=bonusMode?"assets/Backgrounds/Scene5bg.png":activeScene.background;
- quizScreen.style.backgroundImage=`linear-gradient(90deg,rgba(8,17,55,.32),rgba(8,17,55,.72)),url("${backgroundPath}")`;
- quizScreen.classList.toggle("final-challenge",!bonusMode&&sceneIndex===story.length-1);
+ quizScreen.style.backgroundImage=`linear-gradient(90deg,rgba(8,17,55,.30),rgba(8,17,55,.64)),url("${backgroundPath}")`;
  quizScreen.classList.toggle("bonus-challenge",bonusMode);
- if(quizCharacter){quizCharacter.src=characterPath;quizCharacter.alt=bonusMode?"M1KAS_YUR1":activeScene.id;quizCharacter.hidden=false;}
+ if(quizCharacter){
+  quizCharacter.src=characterPath;quizCharacter.alt=bonusMode?"M1KAS_YUR1":activeScene.id;quizCharacter.hidden=false;
+ }
  renderSkills();
  timerRemaining=bonusMode?10:20;
  $("quiz-timer").textContent=timerRemaining;
@@ -177,50 +216,67 @@ function loadQuestion(){
  playCurrentClip(token);
 }
 function playCurrentClip(token){
- const audio=$("quiz-audio");
- const song=currentSong;
+ const audio=$("quiz-audio"),song=currentSong;
  const startAt=Math.max(0,Number(song.clip_start_seconds)||0);
- const endAt=Number(song.clip_end_seconds)||0;
- let started=false,seekRequested=false;
- audio.pause();audio.removeAttribute("src");audio.preload="auto";audio.src=song.audio;
+ const endAt=Math.max(startAt,Number(song.clip_end_seconds)||0);
+ let seekHandled=false, playbackRequested=false;
+ audio.pause();
+ audio.removeAttribute("src");
+ audio.load();
  $("audio-status").textContent="Loading audio…";
- const showManualStart=()=>{
+ const addManualStart=()=>{
   if(token!==questionToken||questionResolved||$("audio-start-button"))return;
-  $("audio-status").textContent="Audio needs a tap to start.";
-  const button=document.createElement("button");button.id="audio-start-button";button.type="button";button.className="audio-start-button";button.textContent="▶ Start audio";
-  button.onclick=()=>{button.disabled=true;beginPlayback();};
-  $("audio-controls").append(button);
+  $("audio-status").textContent="Tap to start audio";
+  const b=document.createElement("button");b.id="audio-start-button";b.type="button";b.textContent="▶ Start audio";
+  b.onclick=()=>{b.disabled=true;requestPlayback();};
+  $("audio-controls").append(b);
  };
- const beginPlayback=()=>{
-  if(started||token!==questionToken||questionResolved||currentSong!==song)return;
-  started=true;
-  const playback=audio.play();
-  if(playback&&typeof playback.then==="function")playback.then(()=>{
-   if(token===questionToken&&!questionResolved){$("audio-status").textContent="Playing clip";const b=$("audio-start-button");if(b)b.remove();}
-  }).catch(()=>{
-   started=false;
-   const existing=$("audio-start-button");
-   if(existing){existing.disabled=false;$("audio-status").textContent="Tap Start audio to try again.";}
-   else showManualStart();
-  });
- };
- const seekAndPlay=()=>{
-  if(seekRequested||token!==questionToken||questionResolved)return;
-  seekRequested=true;
-  if(startAt<=0.05){beginPlayback();return;}
-  audio.onseeked=()=>{audio.onseeked=null;if(token===questionToken&&!questionResolved)beginPlayback();};
-  try{
-   audio.currentTime=startAt;
-   if(Math.abs(audio.currentTime-startAt)<0.25){audio.onseeked=null;beginPlayback();}
-  }catch(e){
-   audio.onseeked=null;$("audio-status").textContent="Seeking to clip…";
-   audio.addEventListener("canplay",()=>{if(token!==questionToken||questionResolved)return;try{audio.currentTime=startAt;}catch(_){}beginPlayback();},{once:true});
+ const requestPlayback=()=>{
+  if(playbackRequested||token!==questionToken||questionResolved||currentSong!==song)return;
+  playbackRequested=true;
+  const result=audio.play();
+  if(result&&typeof result.then==="function"){
+   result.then(()=>{
+    if(token===questionToken&&!questionResolved){
+     $("audio-status").textContent="Playing clip";
+     const b=$("audio-start-button");if(b)b.remove();
+    }
+   }).catch(()=>{
+    playbackRequested=false;addManualStart();
+   });
   }
  };
- audio.onloadedmetadata=seekAndPlay;
- audio.oncanplay=()=>{if(audio.readyState>=2&&!seekRequested)seekAndPlay();};
- audio.ontimeupdate=()=>{if(token!==questionToken||questionResolved)return;if(endAt>0&&audio.currentTime>=endAt){audio.pause();$("audio-status").textContent="Clip finished";}};
- audio.onerror=()=>{if(token===questionToken){$("audio-status").textContent="Audio could not load — check the file path.";showManualStart();}};
+ const seekThenPlay=()=>{
+  if(seekHandled||token!==questionToken||questionResolved)return;
+  seekHandled=true;
+  if(startAt<=0.05){requestPlayback();return;}
+  const onSeeked=()=>{
+   audio.removeEventListener("seeked",onSeeked);
+   if(token===questionToken&&!questionResolved)requestPlayback();
+  };
+  audio.addEventListener("seeked",onSeeked,{once:true});
+  try{
+   audio.currentTime=startAt;
+   if(Math.abs(audio.currentTime-startAt)<0.05)requestPlayback();
+  }catch(e){
+   audio.removeEventListener("seeked",onSeeked);
+   $("audio-status").textContent="Preparing clip…";
+   setTimeout(()=>{
+    if(token!==questionToken||questionResolved)return;
+    try{audio.currentTime=startAt;requestPlayback();}catch(_){addManualStart();}
+   },250);
+  }
+ };
+ audio.onloadedmetadata=seekThenPlay;
+ audio.oncanplay=()=>{if(audio.readyState>=2&&!seekHandled)seekThenPlay();};
+ audio.ontimeupdate=()=>{
+  if(token!==questionToken||questionResolved)return;
+  if(endAt>0&&audio.currentTime>=endAt){
+   audio.pause();$("audio-status").textContent="Clip finished";
+  }
+ };
+ audio.onerror=()=>{if(token===questionToken){$("audio-status").textContent="Audio failed to load";addManualStart();}};
+ audio.src=song.audio;
  audio.load();
 }
 
@@ -230,7 +286,7 @@ function selectOption(value,button){
  if(value===correct){resolveQuestion(true,"Correct!");return;}
  if(secondChanceArmed){
   secondChanceArmed=false;button.disabled=true;button.classList.add("wrong");
-  $("quiz-feedback").textContent="That choice was incorrect. Your second chance has been used; choose again.";
+  $("quiz-feedback").textContent="That choice was incorrect. Your second chance is used; choose another option.";
   // User can still pick among remaining options until time expires.
   return;
  }
@@ -251,21 +307,27 @@ function finishChallenge(){
  if(bonusMode){showResults();return;}
  if(score<scene.pass_required){
   ["libra","barry","unfeigned"].forEach(skill=>{if(skillCount(skill)>0)retryLockedSkills.add(`${skillScope()}:${skill}`);});
-  $("speaker").textContent="Challenge failed";$("dialogue-text").textContent=`You got ${score}/5. This scene will restart from the beginning. Your points for songs already answered correctly are retained.`;
-  $("dialogue-next").textContent="Restart scene";$("dialogue-next").onclick=()=>startScene();showScreen("story-screen");return;
+  dialogueQueue=[...(scene.fail||[[scene.id,`You got ${score}/5. Try again.`]])];
+  dialogueIndex=0;postChallengeAction="retry";
+  $("speaker").textContent="";$("dialogue-next").textContent="Restart scene";$("dialogue-next").onclick=advanceDialogue;
+  showScreen("story-screen");showDialogue();return;
  }
- if(sceneIndex<story.length-1){sceneIndex++;startScene();return;}
- mainComplete=true;offerBonus();
+ dialogueQueue=[...(scene.success||[])];dialogueIndex=0;postChallengeAction="next";
+ $("dialogue-next").hidden=false;$("dialogue-next").textContent="Continue ▼";$("dialogue-next").onclick=advanceDialogue;
+ showScreen("story-screen");showDialogue();
 }
 function offerBonus(){
- showScreen("story-screen");$("scene-label").textContent="BONUS ROUND";
+ showScreen("story-screen");
+ $("scene-label").textContent="SCENE 6 · YUR1FIELD®";
  $("stage").style.backgroundImage="url('assets/Backgrounds/Scene5bg.png')";
- $("stage").innerHTML='<img class="character bonus-host" src="assets/Characters/M1KAS_YUR1.webp" alt="M1KAS_YUR1">';
- $("speaker").textContent="A special invitation";
- $("dialogue-text").textContent="You've cleared all five challengers! Would you like to attempt the optional ten-song bonus challenge?";
- $("dialogue-next").textContent="Play bonus challenge";
- $("dialogue-next").onclick=()=>{bonusMode=true;activeSongs=bank.filter(s=>s.challenge==="bonus");questionIndex=0;skillUsedThisAttempt=new Set();showScreen("quiz-screen");loadQuestion();};
- const skip=document.createElement("button");skip.textContent="Skip bonus and view results";skip.className="secondary";skip.onclick=showResults;$("stage").append(skip);
+ $("stage").innerHTML='<img class="character" src="assets/Characters/M1KAS_YUR1.webp" alt="M1KAS_YUR1">';
+ $("speaker").textContent="M1KAS_YUR1";
+ $("dialogue-text").textContent="Congratulations on making it this far! And, most importantly... HAPPY BIRTHDAY, VIRAAT_PIRATE! You can now leave this anomalous realm, or take on one final challenge: TEN MORE SONGS!";
+ $("dialogue-next").hidden=true;
+ let actions=$("epilogue-actions");actions.innerHTML="";
+ const wishesButton=document.createElement("button");wishesButton.textContent="♡ View birthday wishes";wishesButton.onclick=()=>{wishesPageIndex=0;renderWishes();showScreen("wishes-screen");};actions.append(wishesButton);
+ const bonusButton=document.createElement("button");bonusButton.textContent="Play bonus challenge";bonusButton.onclick=()=>{bonusMode=true;activeSongs=bank.filter(s=>s.challenge==="bonus");questionIndex=0;skillUsedThisAttempt=new Set();showScreen("quiz-screen");loadQuestion();};actions.append(bonusButton);
+ const resultsButton=document.createElement("button");resultsButton.textContent="Exit realm and view results";resultsButton.onclick=showResults;actions.append(resultsButton);
 }
 function showResults(){
  stopTimer();stopAudio();

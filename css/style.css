@@ -31,3 +31,16 @@
  .dialogue-options,.epilogue-actions{justify-content:flex-start}
  .dialogue-options button,.epilogue-actions button{min-width:0}
 }
+
+/* v0.1.6 visual and diagnostic controls */
+.quiz-top span{background:#17285f!important;border:1px solid #d8e5ff!important;color:#fff!important;box-shadow:0 3px 12px #0006}
+.quiz-top{position:relative;z-index:3}
+#quiz-screen .quiz-panel{background:#101b4bfa;border:1px solid #d8e5ffcc}
+.feedback-correct{color:#62f0a2;font-weight:800}
+.feedback-incorrect{color:#ff6878;font-weight:800}
+.buffer-skill{background:#3c4258!important;color:#fff!important;border:1px dashed #ff8585!important;opacity:.72!important;cursor:not-allowed!important}
+.buffer-skill:hover{transform:none!important;filter:none!important}
+.mr-libra-line{font-style:italic}
+#stage .character{max-height:72vh;max-width:50vw;object-fit:contain;object-position:bottom}
+.dialogue-options button{white-space:normal}
+.narration-line{font-style:italic;color:#dce6ff}

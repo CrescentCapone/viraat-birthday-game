@@ -1,0 +1,34 @@
+VIRAAT PIRATE: THE ANOMALOUS REALM
+PATCH v0.1.5
+
+Replace these four files in the existing GitHub repository:
+  index.html
+  css/style.css
+  js/app.js
+  data/story.json
+
+Do not delete or replace:
+  assets/
+  data/songs.json
+  data/wishes.json
+
+Upload each file to the matching folder in GitHub and commit the changes.
+After GitHub Pages deploys, hard-refresh the game with Ctrl+F5.
+
+Changes:
+- Reworked audio loading/seeking and added a manual Start Audio fallback.
+- Timer now uses its own deadline and does not depend on audio or skill availability.
+- Skill messages are retained independently, so later skills do not erase Mr_Libra's hint.
+- Added challenge-specific backgrounds and character sprites throughout quiz screens.
+- Added M1KAS_YUR1 to the birthday epilogue and bonus challenge.
+- Integrated the supplied six-scene story content, including the Yorushika/Clanker choice and success/failure dialogue.
+- Preserved the previously agreed 10-second bonus timer, 3/5 pass requirement for the first four challenges, and 4/5 for Dhruvik.
+
+Validation:
+- JavaScript syntax check passed with Node.js.
+- Story JSON parsed successfully.
+- All scene character/background asset paths exist in the supplied repository.
+- The five main challenge song pools each contain five songs.
+
+Note:
+A live browser test against your GitHub Pages deployment has not been performed here.

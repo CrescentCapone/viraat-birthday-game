@@ -1,34 +1,35 @@
 VIRAAT PIRATE: THE ANOMALOUS REALM
-PATCH v0.1.5
+PATCH v0.1.6
 
-Replace these four files in the existing GitHub repository:
+Replace these files in the existing GitHub repository:
   index.html
   css/style.css
   js/app.js
   data/story.json
 
-Do not delete or replace:
-  assets/
-  data/songs.json
-  data/wishes.json
+Keep the existing assets/ folder and data/songs.json and data/wishes.json unchanged.
+The patch uses the existing asset paths in the repository; no asset upload or rename is required.
 
-Upload each file to the matching folder in GitHub and commit the changes.
-After GitHub Pages deploys, hard-refresh the game with Ctrl+F5.
+Changes in this patch:
+- Adds a disabled diagnostic control labelled "BUFFER · DO NOT CLICK". It is intentionally inert and cannot consume a skill use.
+- Adds Fontaine, Liyue, Hethereau and Amphoreus background music to their corresponding story scenes, including the post-challenge dialogue.
+- Plays assets/BonusChallenge/Song35.m4a from the beginning during the Yorushika concert branch, pauses Hethereau BGM, removes the Yorushika choice after it has been visited, then returns to Hethereau BGM.
+- Shows the correct available character sprite for each dialogue speaker; narration and the choice prompt hide the speaker sprite.
+- Shows Mr_Libra's dialogue in italics.
+- Removes "But" from MitsukiHimeka's challenge invitation.
+- Gives quiz labels/timer solid, opaque backgrounds.
+- Shows "Correct!" in bold green and "Incorrect." in bold red.
+- Preloads scene character/background images and warms the next song's audio to reduce initial loading delays.
+- Includes the missing route dialogue before the M1KAS_YUR1 birthday reveal.
+- Adds a more explicit, token-guarded question transition. Skill availability/exhaustion does not gate the question timer or transition.
 
-Changes:
-- Reworked audio loading/seeking and added a manual Start Audio fallback.
-- Timer now uses its own deadline and does not depend on audio or skill availability.
-- Skill messages are retained independently, so later skills do not erase Mr_Libra's hint.
-- Added challenge-specific backgrounds and character sprites throughout quiz screens.
-- Added M1KAS_YUR1 to the birthday epilogue and bonus challenge.
-- Integrated the supplied six-scene story content, including the Yorushika/Clanker choice and success/failure dialogue.
-- Preserved the previously agreed 10-second bonus timer, 3/5 pass requirement for the first four challenges, and 4/5 for Dhruvik.
+Upload each file to its matching path, commit, wait for GitHub Pages, then hard-refresh with Ctrl+F5.
 
-Validation:
-- JavaScript syntax check passed with Node.js.
+Validation performed:
+- JavaScript syntax checked with Node.js.
 - Story JSON parsed successfully.
-- All scene character/background asset paths exist in the supplied repository.
-- The five main challenge song pools each contain five songs.
+- Referenced BGM, Song35, scene backgrounds and character sprites were checked against the original repository ZIP.
+- The buffer skill is disabled by design and has no click handler.
 
-Note:
-A live browser test against your GitHub Pages deployment has not been performed here.
+Limitations:
+- This patch has not been tested in a live browser against the GitHub Pages deployment. Please test the full five-question challenge, especially after exhausting the normal skills.

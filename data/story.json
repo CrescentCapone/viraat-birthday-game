@@ -68,7 +68,7 @@
         ],
         [
           "MitsukiHimeka",
-          "But first, you'll have to finish my challenge!"
+          "First, you'll have to finish my challenge!"
         ]
       ],
       "success": [
@@ -102,7 +102,8 @@
           "MitsukiHimeka",
           "Oh dear. Perhaps you need a little more practice. The scene will restart from the beginning."
         ]
-      ]
+      ],
+      "bgm": "assets/BGM/FontaineBGM.m4a"
     },
     {
       "id": "R-unknown",
@@ -144,7 +145,7 @@
         ],
         [
           "R-unknown",
-          "But first, you'll have to finish my challenge!"
+          "First, you'll have to finish my challenge!"
         ]
       ],
       "success": [
@@ -174,7 +175,8 @@
           "R-unknown",
           "Looks like you need to brush up on your music knowledge! The scene will restart from the beginning."
         ]
-      ]
+      ],
+      "bgm": "assets/BGM/LiyueBGM.m4a"
     },
     {
       "id": "TsukimiEiko",
@@ -247,7 +249,8 @@
                   "Narration",
                   "The group awkwardly retreats."
                 ]
-              ]
+              ],
+              "id": "yorushika"
             },
             {
               "label": "Search for Tsukimi Eiko",
@@ -316,7 +319,8 @@
           "Tsukimi Eiko",
           "Hmm, not quite there yet. Give it another try! The scene will restart from the beginning."
         ]
-      ]
+      ],
+      "bgm": "assets/BGM/HethereauBGM.m4a"
     },
     {
       "id": "pigdestroyer",
@@ -404,7 +408,8 @@
           "pigdestroyer",
           "Come on! I expected better musical knowledge from you! The scene will restart from the beginning."
         ]
-      ]
+      ],
+      "bgm": "assets/BGM/AmphoreusBGM.m4a"
     },
     {
       "id": "Dhruvik",
@@ -516,7 +521,42 @@
           "Dhruvik",
           "IMPOSSIBLE! You can't even clear my challenge?! The scene will restart from the beginning."
         ]
-      ]
+      ],
+      "bgm": "assets/BGM/FontaineBGM.m4a"
     }
+  ],
+  "epilogue": [
+    [
+      "Narration",
+      "The group follows the familiar directions and eventually reaches a mysterious location."
+    ],
+    [
+      "Narration",
+      "*Waiting for them is M1KAS_YUR1.*"
+    ],
+    [
+      "Mr_Libra",
+      "I knew it! Unc was the Game Master all along!"
+    ],
+    [
+      "M1KAS_YUR1",
+      "Who? I'm the Yuriministrator of YUR1FIELD® INDUSTRIES."
+    ],
+    [
+      "Barrycade",
+      "Alright, alright."
+    ],
+    [
+      "M1KAS_YUR1",
+      "Congratulations on making it this far!"
+    ],
+    [
+      "M1KAS_YUR1",
+      "And, most importantly..."
+    ],
+    [
+      "M1KAS_YUR1",
+      "HAPPY BIRTHDAY, VIRAAT_PIRATE!"
+    ]
   ]
 }

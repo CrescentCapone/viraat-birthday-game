@@ -1,0 +1,772 @@
+[
+  {
+    "id": "MITSUKI_01",
+    "submitted_by": "MitsukiHimeka",
+    "challenge": "main",
+    "title": "DeViLs",
+    "artist_credit": "JILUKA",
+    "audio": "assets/MitsukiHimekaChallenge/Song01.m4a",
+    "clip_start_seconds": 30,
+    "clip_end_seconds": 50,
+    "artist_options_pool": [
+      "JILUKA",
+      "DEXCORE",
+      "DEVILOOF",
+      "NOCTURNAL BLOODLUST"
+    ],
+    "title_options_pool": [
+      "DeViLs",
+      "Doku",
+      "M.F",
+      "VENΦM"
+    ]
+  },
+  {
+    "id": "MITSUKI_02",
+    "submitted_by": "MitsukiHimeka",
+    "challenge": "main",
+    "title": "Pray in the darkness",
+    "artist_credit": "Yousei Teikoku",
+    "audio": "assets/MitsukiHimekaChallenge/Song02.m4a",
+    "clip_start_seconds": 40,
+    "clip_end_seconds": 60,
+    "artist_options_pool": [
+      "Yousei Teikoku",
+      "Faylan",
+      "Ali Project",
+      "Kalafina"
+    ],
+    "title_options_pool": [
+      "Pray in the darkness",
+      "mind as Judgment",
+      "Kinjirareta Asobi",
+      "Magia"
+    ]
+  },
+  {
+    "id": "MITSUKI_03",
+    "submitted_by": "MitsukiHimeka",
+    "challenge": "main",
+    "title": "Chinmoku no Mayu",
+    "artist_credit": "Yousei Teikoku",
+    "audio": "assets/MitsukiHimekaChallenge/Song03.m4a",
+    "clip_start_seconds": 40,
+    "clip_end_seconds": 60,
+    "artist_options_pool": [
+      "Yousei Teikoku",
+      "Faylan",
+      "ZAQ",
+      "MELL"
+    ],
+    "title_options_pool": [
+      "Chinmoku no Mayu",
+      "Hikari no Senritsu",
+      "Mousou♡Koukan Nikki",
+      "Red Fraction"
+    ]
+  },
+  {
+    "id": "MITSUKI_04",
+    "submitted_by": "MitsukiHimeka",
+    "challenge": "main",
+    "title": "shapeless",
+    "artist_credit": "daine",
+    "audio": "assets/MitsukiHimekaChallenge/Song04.m4a",
+    "clip_start_seconds": 60,
+    "clip_end_seconds": 80,
+    "artist_options_pool": [
+      "daine",
+      "FKA twigs",
+      "Clairo",
+      "girl in red"
+    ],
+    "title_options_pool": [
+      "shapeless",
+      "cellophane",
+      "Bags",
+      "i wanna be your girlfriend"
+    ]
+  },
+  {
+    "id": "MITSUKI_05",
+    "submitted_by": "MitsukiHimeka",
+    "challenge": "main",
+    "title": "Softcore",
+    "artist_credit": "The Neighbourhood",
+    "audio": "assets/MitsukiHimekaChallenge/Song05.m4a",
+    "clip_start_seconds": 30,
+    "clip_end_seconds": 50,
+    "artist_options_pool": [
+      "The Neighbourhood",
+      "Cigarettes After Sex",
+      "Steve Lacy",
+      "Arctic Monkeys"
+    ],
+    "title_options_pool": [
+      "Softcore",
+      "Apocalypse",
+      "Dark Red",
+      "Do I Wanna Know?"
+    ]
+  },
+  {
+    "id": "RUNKNOWN_01",
+    "submitted_by": "R-unknown",
+    "challenge": "main",
+    "title": "LosT",
+    "artist_credit": "BRING ME THE HORIZON",
+    "audio": "assets/RunknownChallenge/Song06.m4a",
+    "clip_start_seconds": 15,
+    "clip_end_seconds": 35,
+    "artist_options_pool": [
+      "BRING ME THE HORIZON",
+      "Architects",
+      "Bad Omens",
+      "Falling in Reverse"
+    ],
+    "title_options_pool": [
+      "LosT",
+      "Doomsday",
+      "The Death of Peace of Mind",
+      "Popular Monster"
+    ]
+  },
+  {
+    "id": "RUNKNOWN_02",
+    "submitted_by": "R-unknown",
+    "challenge": "main",
+    "title": "Understand",
+    "artist_credit": "BoyWithUke",
+    "audio": "assets/RunknownChallenge/Song07.m4a",
+    "clip_start_seconds": 10,
+    "clip_end_seconds": 30,
+    "artist_options_pool": [
+      "BoyWithUke",
+      "Powfu",
+      "Alec Benjamin",
+      "Jeremy Zucker"
+    ],
+    "title_options_pool": [
+      "Understand",
+      "death bed",
+      "Let Me Down Slowly",
+      "comethru"
+    ]
+  },
+  {
+    "id": "RUNKNOWN_03",
+    "submitted_by": "R-unknown",
+    "challenge": "main",
+    "title": "Someone You Loved",
+    "artist_credit": "Lewis Capaldi",
+    "audio": "assets/RunknownChallenge/Song08.m4a",
+    "clip_start_seconds": 10,
+    "clip_end_seconds": 30,
+    "artist_options_pool": [
+      "Lewis Capaldi",
+      "Calum Scott",
+      "James Arthur",
+      "Kodaline"
+    ],
+    "title_options_pool": [
+      "Someone You Loved",
+      "Dancing On My Own",
+      "Say You Won't Let Go",
+      "All I Want"
+    ]
+  },
+  {
+    "id": "RUNKNOWN_04",
+    "submitted_by": "R-unknown",
+    "challenge": "main",
+    "title": "Love Me Not",
+    "artist_credit": "Ravyn Lenae",
+    "audio": "assets/RunknownChallenge/Song09.m4a",
+    "clip_start_seconds": 20,
+    "clip_end_seconds": 40,
+    "artist_options_pool": [
+      "Ravyn Lenae",
+      "Orion Sun",
+      "Kali Uchis",
+      "Omar Apollo"
+    ],
+    "title_options_pool": [
+      "Love Me Not",
+      "Getaway",
+      "Company",
+      "Evergreen"
+    ]
+  },
+  {
+    "id": "RUNKNOWN_05",
+    "submitted_by": "R-unknown",
+    "challenge": "main",
+    "title": "Until I Found You",
+    "artist_credit": "Stephen Sanchez",
+    "audio": "assets/RunknownChallenge/Song10.m4a",
+    "clip_start_seconds": 10,
+    "clip_end_seconds": 30,
+    "artist_options_pool": [
+      "Stephen Sanchez",
+      "Ed Sheeran",
+      "Conan Gray",
+      "Jason Mraz"
+    ],
+    "title_options_pool": [
+      "Until I Found You",
+      "Perfect",
+      "This Song",
+      "I Won't Give Up"
+    ]
+  },
+  {
+    "id": "EIKO_01",
+    "submitted_by": "Tsukimi Eiko",
+    "challenge": "main",
+    "title": "Clubbed to Death",
+    "artist_credit": "Rob Dougan",
+    "audio": "assets/TsukimiEikoChallenge/Song11.m4a",
+    "clip_start_seconds": 10,
+    "clip_end_seconds": 30,
+    "artist_options_pool": [
+      "Rob Dougan",
+      "Juno Reactor",
+      "UNKLE",
+      "Moby"
+    ],
+    "title_options_pool": [
+      "Clubbed to Death",
+      "Spybreak!",
+      "Born Slippy",
+      "Porcelain"
+    ]
+  },
+  {
+    "id": "EIKO_02",
+    "submitted_by": "Tsukimi Eiko",
+    "challenge": "main",
+    "title": "Laung Gawacha",
+    "artist_credit": "Nucleya feat. Avneet Khurmi",
+    "audio": "assets/TsukimiEikoChallenge/Song12.m4a",
+    "clip_start_seconds": 155,
+    "clip_end_seconds": 175,
+    "artist_options_pool": [
+      "Nucleya feat. Avneet Khurmi",
+      "Ritviz",
+      "Gurbax",
+      "Lost Stories"
+    ],
+    "title_options_pool": [
+      "Laung Gawacha",
+      "Udd Gaye",
+      "Tunak Tunak Tun",
+      "Mundian To Bach Ke"
+    ]
+  },
+  {
+    "id": "EIKO_03",
+    "submitted_by": "Tsukimi Eiko",
+    "challenge": "main",
+    "title": "She Don't Dance",
+    "artist_credit": "Everyone You Know",
+    "audio": "assets/TsukimiEikoChallenge/Song13.m4a",
+    "clip_start_seconds": 65,
+    "clip_end_seconds": 85,
+    "artist_options_pool": [
+      "Everyone You Know",
+      "Foals",
+      "Wolf Alice",
+      "Jamie xx"
+    ],
+    "title_options_pool": [
+      "She Don't Dance",
+      "My Number",
+      "The Beach",
+      "Loud Places"
+    ]
+  },
+  {
+    "id": "EIKO_04",
+    "submitted_by": "Tsukimi Eiko",
+    "challenge": "main",
+    "title": "Flicker",
+    "artist_credit": "Porter Robinson",
+    "audio": "assets/TsukimiEikoChallenge/Song14.m4a",
+    "clip_start_seconds": 20,
+    "clip_end_seconds": 40,
+    "artist_options_pool": [
+      "Porter Robinson",
+      "Madeon",
+      "ODESZA",
+      "Flume"
+    ],
+    "title_options_pool": [
+      "Flicker",
+      "Technicolor",
+      "A Moment Apart",
+      "Never Be Like You"
+    ]
+  },
+  {
+    "id": "EIKO_05",
+    "submitted_by": "Tsukimi Eiko",
+    "challenge": "main",
+    "title": "The Moment",
+    "artist_credit": "Tame Impala",
+    "audio": "assets/TsukimiEikoChallenge/Song15.m4a",
+    "clip_start_seconds": 100,
+    "clip_end_seconds": 120,
+    "artist_options_pool": [
+      "Tame Impala",
+      "Pond",
+      "MGMT",
+      "Unknown Mortal Orchestra"
+    ],
+    "title_options_pool": [
+      "The Moment",
+      "Paint Me Silver",
+      "Homage",
+      "Chamber of Reflection"
+    ]
+  },
+  {
+    "id": "PIG_01",
+    "submitted_by": "pigdestroyer",
+    "challenge": "main",
+    "title": "Sleep",
+    "artist_credit": "Godspeed You! Black Emperor",
+    "audio": "assets/pigdestroyerChallenge/Song16.m4a",
+    "clip_start_seconds": 470,
+    "clip_end_seconds": 490,
+    "artist_options_pool": [
+      "Godspeed You! Black Emperor",
+      "Explosions in the Sky",
+      "Sigur Rós",
+      "This Will Destroy You"
+    ],
+    "title_options_pool": [
+      "Sleep",
+      "Your Hand in Mine",
+      "Svefn-g-englar",
+      "The Mighty Rio Grande"
+    ]
+  },
+  {
+    "id": "PIG_02",
+    "submitted_by": "pigdestroyer",
+    "challenge": "main",
+    "title": "Concorde",
+    "artist_credit": "Black Country; New Road",
+    "audio": "assets/pigdestroyerChallenge/Song17.m4a",
+    "clip_start_seconds": 80,
+    "clip_end_seconds": 100,
+    "artist_options_pool": [
+      "Black Country; New Road",
+      "Squid",
+      "black midi",
+      "Geese"
+    ],
+    "title_options_pool": [
+      "Concorde",
+      "Narrator",
+      "John L",
+      "Chaise Longue"
+    ]
+  },
+  {
+    "id": "PIG_03",
+    "submitted_by": "pigdestroyer",
+    "challenge": "main",
+    "title": "You Know You're Right",
+    "artist_credit": "Nirvana",
+    "audio": "assets/pigdestroyerChallenge/Song18.m4a",
+    "clip_start_seconds": 20,
+    "clip_end_seconds": 40,
+    "artist_options_pool": [
+      "Nirvana",
+      "Alice in Chains",
+      "Stone Temple Pilots",
+      "Pearl Jam"
+    ],
+    "title_options_pool": [
+      "You Know You're Right",
+      "Would?",
+      "Plush",
+      "Creep"
+    ]
+  },
+  {
+    "id": "PIG_04",
+    "submitted_by": "pigdestroyer",
+    "challenge": "main",
+    "title": "Fourth of July",
+    "artist_credit": "Sufjan Stevens",
+    "audio": "assets/pigdestroyerChallenge/Song19.m4a",
+    "clip_start_seconds": 40,
+    "clip_end_seconds": 60,
+    "artist_options_pool": [
+      "Sufjan Stevens",
+      "Bon Iver",
+      "Phoebe Bridgers",
+      "Mount Eerie"
+    ],
+    "title_options_pool": [
+      "Fourth of July",
+      "Holocene",
+      "Moon Song",
+      "Ravens"
+    ]
+  },
+  {
+    "id": "PIG_05",
+    "submitted_by": "pigdestroyer",
+    "challenge": "main",
+    "title": "Cancer of the Skull",
+    "artist_credit": "Cameron Winter",
+    "audio": "assets/pigdestroyerChallenge/Song20.m4a",
+    "clip_start_seconds": 40,
+    "clip_end_seconds": 60,
+    "artist_options_pool": [
+      "Cameron Winter",
+      "Silver Jews",
+      "Mount Eerie",
+      "Big Thief"
+    ],
+    "title_options_pool": [
+      "Cancer of the Skull",
+      "Black and Brown Blues",
+      "Ravens",
+      "Change"
+    ]
+  },
+  {
+    "id": "DHRUVIK_01",
+    "submitted_by": "Dhruvik",
+    "challenge": "main",
+    "title": "Odo",
+    "artist_credit": "Ado",
+    "audio": "assets/DhruvikChallenge/Song21.m4a",
+    "clip_start_seconds": 20,
+    "clip_end_seconds": 40,
+    "artist_options_pool": [
+      "Ado",
+      "Reol",
+      "Eve",
+      "Giga"
+    ],
+    "title_options_pool": [
+      "Odo",
+      "Usseewa",
+      "KING",
+      "Kaikai Kitan"
+    ]
+  },
+  {
+    "id": "DHRUVIK_02",
+    "submitted_by": "Dhruvik",
+    "challenge": "main",
+    "title": "Hydra",
+    "artist_credit": "MYTH & ROID",
+    "audio": "assets/DhruvikChallenge/Song22.m4a",
+    "clip_start_seconds": 50,
+    "clip_end_seconds": 70,
+    "artist_options_pool": [
+      "MYTH & ROID",
+      "Konomi Suzuki",
+      "ReoNa",
+      "MELL"
+    ],
+    "title_options_pool": [
+      "Hydra",
+      "JINGO JUNGLE",
+      "This Game",
+      "Red Fraction"
+    ]
+  },
+  {
+    "id": "DHRUVIK_03",
+    "submitted_by": "Dhruvik",
+    "challenge": "main",
+    "title": "Jane!",
+    "artist_credit": "The Long Faces",
+    "audio": "assets/DhruvikChallenge/Song23.m4a",
+    "clip_start_seconds": 40,
+    "clip_end_seconds": 60,
+    "artist_options_pool": [
+      "The Long Faces",
+      "Geese",
+      "Squid",
+      "The Last Dinner Party"
+    ],
+    "title_options_pool": [
+      "Jane!",
+      "Chaise Longue",
+      "Sunglasses",
+      "The Place Where He Inserted the Blade"
+    ]
+  },
+  {
+    "id": "DHRUVIK_04",
+    "submitted_by": "Dhruvik",
+    "challenge": "main",
+    "title": "Bloody Stream",
+    "artist_credit": "Coda",
+    "audio": "assets/DhruvikChallenge/Song24.m4a",
+    "clip_start_seconds": 20,
+    "clip_end_seconds": 40,
+    "artist_options_pool": [
+      "Coda",
+      "Jin Hashimoto",
+      "Hiroaki 'TOMMY' Tominaga",
+      "Karen Aoki"
+    ],
+    "title_options_pool": [
+      "Bloody Stream",
+      "Stand Proud",
+      "Sono Chi no Sadame",
+      "Great Days"
+    ]
+  },
+  {
+    "id": "DHRUVIK_05",
+    "submitted_by": "Dhruvik",
+    "challenge": "main",
+    "title": "Ugly Boy",
+    "artist_credit": "dyego",
+    "audio": "assets/DhruvikChallenge/Song25.m4a",
+    "clip_start_seconds": 20,
+    "clip_end_seconds": 40,
+    "artist_options_pool": [
+      "dyego",
+      "Joji",
+      "Aries",
+      "Keshi"
+    ],
+    "title_options_pool": [
+      "Ugly Boy",
+      "Glimpse of Us",
+      "SAD!",
+      "Like I Need U"
+    ]
+  },
+  {
+    "id": "BONUS_01",
+    "submitted_by": "Bonus",
+    "challenge": "bonus",
+    "title": "Ignition",
+    "artist_credit": "*Luna feat. Yuaru & Nenne",
+    "audio": "assets/BonusChallenge/Song26.m4a",
+    "clip_start_seconds": 30,
+    "clip_end_seconds": 40,
+    "artist_options_pool": [
+      "*Luna feat. Yuaru & Nenne",
+      "Orangestar",
+      "DECO*27",
+      "Giga"
+    ],
+    "title_options_pool": [
+      "Ignition",
+      "DAYBREAK FRONTLINE",
+      "Tell Your World",
+      "Blessing"
+    ]
+  },
+  {
+    "id": "BONUS_02",
+    "submitted_by": "Bonus",
+    "challenge": "bonus",
+    "title": "RuLe",
+    "artist_credit": "Ado",
+    "audio": "assets/BonusChallenge/Song27.m4a",
+    "clip_start_seconds": 65,
+    "clip_end_seconds": 75,
+    "artist_options_pool": [
+      "Ado",
+      "Reol",
+      "Eve",
+      "Giga"
+    ],
+    "title_options_pool": [
+      "RuLe",
+      "Show",
+      "Backlight",
+      "Usseewa"
+    ]
+  },
+  {
+    "id": "BONUS_03",
+    "submitted_by": "Bonus",
+    "challenge": "bonus",
+    "title": "AmEN",
+    "artist_credit": "BRING ME THE HORIZON feat. Lil Uzi Vert, Daryl Palumbo, Glassjaw",
+    "audio": "assets/BonusChallenge/Song28.m4a",
+    "clip_start_seconds": 1,
+    "clip_end_seconds": 11,
+    "artist_options_pool": [
+      "BRING ME THE HORIZON feat. Lil Uzi Vert, Daryl Palumbo, Glassjaw",
+      "Bad Omens",
+      "Architects",
+      "Falling in Reverse"
+    ],
+    "title_options_pool": [
+      "AmEN",
+      "Kingslayer",
+      "Obey",
+      "1x1"
+    ]
+  },
+  {
+    "id": "BONUS_04",
+    "submitted_by": "Bonus",
+    "challenge": "bonus",
+    "title": "Viyella's Destiny",
+    "artist_credit": "Laur",
+    "audio": "assets/BonusChallenge/Song29.m4a",
+    "clip_start_seconds": 20,
+    "clip_end_seconds": 30,
+    "artist_options_pool": [
+      "Laur",
+      "Camellia",
+      "t+pazolite",
+      "USAO"
+    ],
+    "title_options_pool": [
+      "Viyella's Destiny",
+      "Crystallized",
+      "Galaxy Collapse",
+      "Pictured as Perfect"
+    ]
+  },
+  {
+    "id": "BONUS_05",
+    "submitted_by": "Bonus",
+    "challenge": "bonus",
+    "title": "Chicago",
+    "artist_credit": "Michael Jackson",
+    "audio": "assets/BonusChallenge/Song30.m4a",
+    "clip_start_seconds": 25,
+    "clip_end_seconds": 35,
+    "artist_options_pool": [
+      "Michael Jackson",
+      "Prince",
+      "Stevie Wonder",
+      "Lionel Richie"
+    ],
+    "title_options_pool": [
+      "Chicago",
+      "Rock with You",
+      "Human Nature",
+      "Smooth Criminal"
+    ]
+  },
+  {
+    "id": "BONUS_06",
+    "submitted_by": "Bonus",
+    "challenge": "bonus",
+    "title": "Portrait of a Time",
+    "artist_credit": "Peter Cat Recording Co.",
+    "audio": "assets/BonusChallenge/Song31.m4a",
+    "clip_start_seconds": 75,
+    "clip_end_seconds": 85,
+    "artist_options_pool": [
+      "Peter Cat Recording Co.",
+      "The F16s",
+      "Parekh & Singh",
+      "Lifafa"
+    ],
+    "title_options_pool": [
+      "Portrait of a Time",
+      "Nazar",
+      "I Love You",
+      "Nikamma"
+    ]
+  },
+  {
+    "id": "BONUS_07",
+    "submitted_by": "Bonus",
+    "challenge": "bonus",
+    "title": "Seven Years",
+    "artist_credit": "Saosin",
+    "audio": "assets/BonusChallenge/Song32.m4a",
+    "clip_start_seconds": 30,
+    "clip_end_seconds": 40,
+    "artist_options_pool": [
+      "Saosin",
+      "Thrice",
+      "Taking Back Sunday",
+      "Underoath"
+    ],
+    "title_options_pool": [
+      "Seven Years",
+      "The Artist in the Ambulance",
+      "Cute Without the E",
+      "Writing on the Walls"
+    ]
+  },
+  {
+    "id": "BONUS_08",
+    "submitted_by": "Bonus",
+    "challenge": "bonus",
+    "title": "Candy Pop",
+    "artist_credit": "TWICE",
+    "audio": "assets/BonusChallenge/Song33.m4a",
+    "clip_start_seconds": 40,
+    "clip_end_seconds": 50,
+    "artist_options_pool": [
+      "TWICE",
+      "Red Velvet",
+      "fromis_9",
+      "Girls' Generation"
+    ],
+    "title_options_pool": [
+      "Candy Pop",
+      "Red Flavor",
+      "Love Bomb",
+      "Gee"
+    ]
+  },
+  {
+    "id": "BONUS_09",
+    "submitted_by": "Bonus",
+    "challenge": "bonus",
+    "title": "The Promise",
+    "artist_credit": "When In Rome",
+    "audio": "assets/BonusChallenge/Song34.m4a",
+    "clip_start_seconds": 25,
+    "clip_end_seconds": 35,
+    "artist_options_pool": [
+      "When In Rome",
+      "Orchestral Manoeuvres in the Dark",
+      "Erasure",
+      "The Human League"
+    ],
+    "title_options_pool": [
+      "The Promise",
+      "If You Leave",
+      "A Little Respect",
+      "Don't You Want Me"
+    ]
+  },
+  {
+    "id": "BONUS_10",
+    "submitted_by": "Bonus",
+    "challenge": "bonus",
+    "title": "That's Why I Gave Up on Music",
+    "artist_credit": "Yorushika",
+    "audio": "assets/BonusChallenge/Song35.m4a",
+    "clip_start_seconds": 60,
+    "clip_end_seconds": 70,
+    "artist_options_pool": [
+      "Yorushika",
+      "ZUTOMAYO",
+      "Eve",
+      "YOASOBI"
+    ],
+    "title_options_pool": [
+      "That's Why I Gave Up on Music",
+      "秒針を噛む",
+      "Dramaturgy",
+      "夜に駆ける"
+    ]
+  }
+]

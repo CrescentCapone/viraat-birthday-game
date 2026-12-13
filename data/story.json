@@ -1,0 +1,73 @@
+{
+  "note": "Temporary prototype dialogue. Replace these lines with the user's final story when supplied.",
+  "scenes": [
+    {
+      "id": "MitsukiHimeka",
+      "background": "assets/Backgrounds/Scene1bg.png",
+      "character": "assets/Characters/MitsukiHimeka.webp",
+      "pass_required": 3,
+      "lines": [
+        [
+          "viraat_pirate",
+          "...Where am I?"
+        ],
+        [
+          "Mr_Libra",
+          "You're finally awake."
+        ],
+        [
+          "MitsukiHimeka",
+          "Welcome! Before I can help you, you'll have to take my music challenge."
+        ]
+      ]
+    },
+    {
+      "id": "R-unknown",
+      "background": "assets/Backgrounds/Scene2bg.png",
+      "character": "assets/Characters/R-unknown.webp",
+      "pass_required": 3,
+      "lines": [
+        [
+          "R-unknown",
+          "Looking for a way out? Then let's see how well you know your music."
+        ]
+      ]
+    },
+    {
+      "id": "TsukimiEiko",
+      "background": "assets/Backgrounds/Scene3bg.png",
+      "character": "assets/Characters/TsukimiEiko.webp",
+      "pass_required": 3,
+      "lines": [
+        [
+          "TsukimiEiko",
+          "A new challenger! Let's make this interesting."
+        ]
+      ]
+    },
+    {
+      "id": "pigdestroyer",
+      "background": "assets/Backgrounds/Scene4bg.png",
+      "character": "assets/Characters/pigdestroyer.webp",
+      "pass_required": 3,
+      "lines": [
+        [
+          "pigdestroyer",
+          "You made it this far. Now prove it wasn't luck."
+        ]
+      ]
+    },
+    {
+      "id": "Dhruvik",
+      "background": "assets/Backgrounds/Scene5bg.png",
+      "character": "assets/Characters/Dhruvik_Normal.webp",
+      "pass_required": 4,
+      "lines": [
+        [
+          "Dhruvik",
+          "The final challenge. You need four correct answers. Don't disappoint me."
+        ]
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@ let timerId=null, timerRemaining=20, questionMode="artist", questionResolved=fal
 let questionToken=0, questionTransitionId=null, timerDeadline=0;
 let correctSongIds=new Set(), skillBindings={}, skillUsedThisAttempt=new Set(), retryLockedSkills=new Set(), challengeAttempt=0;
 let bonusMode=false, mainComplete=false, audioStopAt=0;
-let concertVisited=false, currentBgmPath="", preloadedAudio=new Map();
+let concertVisited=false, currentBgmPath="", preloadedAudio=new Map(), countdownId=null;
 
 function showScreen(id){ screens.forEach(s=>$(s).classList.toggle("active",s===id)); }
 function shuffle(list){ const a=[...list]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
@@ -97,7 +97,7 @@ $("wishes-next").onclick=()=>{wishesPageIndex++;renderWishes()};
 document.querySelectorAll("[data-screen]").forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));
 
 function resetGame(){
- stopTimer();stopAudio();stopBgm();concertVisited=false;
+ stopTimer();stopAudio();stopBgm();if(countdownId!==null){clearInterval(countdownId);countdownId=null;} $("challenge-countdown").hidden=true;concertVisited=false;
  if(questionTransitionId!==null){clearTimeout(questionTransitionId);questionTransitionId=null;}
  questionToken++;sceneIndex=0;dialogueIndex=0;dialogueQueue=[];postChallengeAction=null;questionIndex=0;correctSongIds=new Set();
  skillBindings={};skillUsedThisAttempt=new Set();retryLockedSkills=new Set();challengeAttempt=0;bonusMode=false;mainComplete=false;
@@ -141,10 +141,11 @@ function showDialogue(){
    const b=document.createElement("button");b.className="choice-button";b.textContent=option.label;
    b.onclick=()=>{
     if(option.id==="yorushika"){
-     concertVisited=true;playConcertTrack();
+     concertVisited=true;
      const insert=[...(option.lines||[])];
      dialogueQueue.splice(dialogueIndex+1,0,...insert,entry);
     }else{
+     if(currentBgmPath==="concert-song35")playBgm("assets/BGM/HethereauBGM.m4a");
      const insert=[...(option.lines||[])];
      dialogueQueue.splice(dialogueIndex+1,0,...insert);
     }
@@ -158,6 +159,7 @@ function showDialogue(){
  }
  $("dialogue-next").hidden=false;
  const speaker=entry[0],line=entry[1];
+ if(speaker==="Narration"&&sceneIndex===2&&line.includes("familiar sound coming from nearby")&&!concertVisited)playConcertTrack();
  $("speaker").textContent=speaker;$("dialogue-text").textContent=line.replace(/^\*(.*)\*$/,"$1");
  $("dialogue-text").classList.toggle("mr-libra-line",speaker==="Mr_Libra");
  $("dialogue-text").classList.toggle("narration-line",speaker==="Narration");
@@ -180,13 +182,33 @@ function songsForScene(){
  return bank.filter(s=>s.challenge==="main"&&s.submitted_by===owner);
 }
 function skillScope(){return bonusMode?"bonus":`scene-${sceneIndex}`;}
+function beginChallengeCountdown(){
+ if(countdownId!==null){clearInterval(countdownId);countdownId=null;}
+ const overlay=$("challenge-countdown");
+ overlay.hidden=false;
+ let remaining=3;
+ overlay.textContent=String(remaining);
+ $("quiz-progress").textContent="Get ready";
+ $("quiz-timer").textContent=String(remaining);
+ countdownId=setInterval(()=>{
+  remaining--;
+  if(remaining<=0){
+   clearInterval(countdownId);countdownId=null;
+   overlay.hidden=true;
+   loadQuestion();
+  }else{
+   overlay.textContent=String(remaining);
+   $("quiz-timer").textContent=String(remaining);
+  }
+ },1000);
+}
 function startChallenge(){
  stopBgm();
  activeSongs=songsForScene();questionIndex=0;challengeAttempt++;
  skillUsedThisAttempt=new Set();
  if(activeSongs[0])preloadAudio(activeSongs[0].audio);
  if(activeSongs[1])preloadAudio(activeSongs[1].audio);
- showScreen("quiz-screen");loadQuestion();
+ showScreen("quiz-screen");beginChallengeCountdown();
 }
 function skillKey(skill,song){return `${skillScope()}:${skill}:${song.id}`;}
 function skillWasBound(skill,song){return Object.prototype.hasOwnProperty.call(skillBindings,skillKey(skill,song));}
@@ -196,9 +218,9 @@ function skillIsLockedToPreviousSongs(skill){return retryLockedSkills.has(`${ski
 function renderSkills(){
  const area=$("skills");area.innerHTML="";
  const skills=[
-  {id:"libra",label:"Mr_Libra · How did he know?",unlock:0,limit:2},
-  {id:"barry",label:"Barrycade · Master Procrastinator",unlock:2,limit:2},
-  {id:"unfeigned",label:"unfeigned-n · Nah, I'd win",unlock:4,limit:2}
+  {id:"libra",label:"Mr_Libra · How did he know?",unlock:0,limit:3},
+  {id:"barry",label:"Barrycade · Master Procrastinator",unlock:2,limit:3},
+  {id:"unfeigned",label:"unfeigned-n · Nah, I'd win",unlock:4,limit:3}
  ];
  skills.filter(x=>bonusMode||sceneIndex>=x.unlock).forEach(sk=>{
   const usedNow=skillUsedNow(sk.id,currentSong);
@@ -208,13 +230,12 @@ function renderSkills(){
   b.disabled=usedNow||locked||exhausted;b.classList.toggle("used",b.disabled);
   b.onclick=()=>activateSkill(sk.id,b);area.append(b);
  });
- const buffer=document.createElement("button");buffer.type="button";buffer.textContent="BUFFER · DO NOT CLICK";buffer.disabled=true;buffer.className="buffer-skill";buffer.title="Control button — intentionally disabled";area.append(buffer);
 }
 function activateSkill(id,button){
  const key=skillKey(id,currentSong);
  if(questionResolved||skillUsedNow(id,currentSong))return;
  if(skillIsLockedToPreviousSongs(id)&&!skillWasBound(id,currentSong))return;
- if(!skillWasBound(id,currentSong)&&skillCount(id)>=2)return;
+ if(!skillWasBound(id,currentSong)&&skillCount(id)>=3)return;
  skillBindings[key]={used:true};skillUsedThisAttempt.add(key);
  button.disabled=true;button.classList.add("used");
  let notice="";
@@ -234,6 +255,7 @@ function activateSkill(id,button){
  }
 }
 function loadQuestion(){
+ if(countdownId!==null){clearInterval(countdownId);countdownId=null;} $("challenge-countdown").hidden=true;
  questionToken++;
  const token=questionToken;
  stopTimer();stopAudio();
@@ -389,7 +411,7 @@ function offerBonus(){
   ["Barrycade","Alright, alright."],
   ["M1KAS_YUR1","Congratulations on making it this far!"],
   ["M1KAS_YUR1","And, most importantly..."],
-  ["M1KAS_YUR1","HAPPY BIRTHDAY, VIRAAT_PIRATE!"]
+  ["M1KAS_YUR1","HAPPY BIRTHDAY, VIRAAT_PIRATE! You can now leave this anomalous realm, or take on one final challenge: TEN MORE SONGS!"]
  ];
  showScreen("story-screen");
  $("scene-label").textContent="SCENE 6 · YUR1FIELD®";
@@ -405,7 +427,7 @@ function showEpilogueActions(){
  $("dialogue-next").hidden=true;
  const actions=$("epilogue-actions");actions.innerHTML="";
  const wishesButton=document.createElement("button");wishesButton.textContent="♡ View birthday wishes";wishesButton.onclick=()=>{wishesPageIndex=0;renderWishes();showScreen("wishes-screen");};actions.append(wishesButton);
- const bonusButton=document.createElement("button");bonusButton.textContent="Play bonus challenge";bonusButton.onclick=()=>{stopBgm();bonusMode=true;activeSongs=bank.filter(s=>s.challenge==="bonus");questionIndex=0;skillUsedThisAttempt=new Set();showScreen("quiz-screen");loadQuestion();};actions.append(bonusButton);
+ const bonusButton=document.createElement("button");bonusButton.textContent="Play bonus challenge";bonusButton.onclick=()=>{stopBgm();bonusMode=true;activeSongs=bank.filter(s=>s.challenge==="bonus");questionIndex=0;skillUsedThisAttempt=new Set();showScreen("quiz-screen");beginChallengeCountdown();};actions.append(bonusButton);
  const resultsButton=document.createElement("button");resultsButton.textContent="Exit realm and view results";resultsButton.onclick=showResults;actions.append(resultsButton);
 }
 function showResults(){

@@ -1,0 +1,8 @@
+UPLOAD CHECKLIST
+1. Open the GitHub repository root.
+2. Upload index.html (replace only if asked).
+3. Open css/ and upload style.css.
+4. Open js/ and upload app.js.
+5. Open data/ and upload songs.json, wishes.json, story.json.
+6. Do not delete or replace the existing assets/ directory.
+7. Enable GitHub Pages from Settings > Pages > Deploy from a branch > main > /(root).

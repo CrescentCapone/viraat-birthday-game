@@ -44,3 +44,12 @@
 #stage .character{max-height:72vh;max-width:50vw;object-fit:contain;object-position:bottom}
 .dialogue-options button{white-space:normal}
 .narration-line{font-style:italic;color:#dce6ff}
+
+/* v0.1.7: persistent skill diagnostic, countdown, and title refresh */
+.title-copy h1{max-width:760px}
+.title-copy h2{font-size:clamp(22px,3vw,40px)}
+.buffer-area{display:flex;flex-direction:column;gap:7px;margin-top:12px;align-items:flex-start}
+.buffer-area .buffer-skill{padding:9px 16px;font-size:13px;text-transform:none;letter-spacing:.01em}
+.buffer-warning{margin:0!important;padding:8px 11px;border-left:3px solid #ff8585;background:#ffffff12;border-radius:5px;color:#ffe2e5;font:12px/1.4 Arial,sans-serif;max-width:620px}
+.challenge-countdown{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#07143dcc;color:#fff;font:bold clamp(72px,14vw,150px)/1 Arial,sans-serif;text-shadow:0 8px 24px #000a}
+.challenge-countdown[hidden]{display:none}

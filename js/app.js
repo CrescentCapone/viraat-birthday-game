@@ -4,13 +4,27 @@ const ASSET = "assets/";
 let bank=[], wishes=[], story=[], wishesPageIndex=0;
 let sceneIndex=0, dialogueIndex=0, questionIndex=0, activeSongs=[], currentSong=null;
 let timerId=null, timerRemaining=20, questionMode="artist", questionResolved=false, secondChanceArmed=false;
+let questionToken=0, questionTransitionId=null;
 let correctSongIds=new Set(), skillBindings={}, skillUsedThisAttempt=new Set(), retryLockedSkills=new Set(), challengeAttempt=0;
 let bonusMode=false, mainComplete=false, audioStopAt=0;
 
 function showScreen(id){ screens.forEach(s=>$(s).classList.toggle("active",s===id)); }
 function shuffle(list){ const a=[...list]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-function stopTimer(){ if(timerId){clearInterval(timerId);timerId=null;} }
-function stopAudio(){ const a=$("quiz-audio");a.pause();a.ontimeupdate=null; }
+function stopTimer(){ if(timerId!==null){clearInterval(timerId);timerId=null;} }
+function stopAudio(){
+ const a=$("quiz-audio");
+ a.pause();
+ a.onloadedmetadata=null;a.oncanplay=null;a.ontimeupdate=null;a.onerror=null;
+}
+function startQuestionTimer(token){
+ stopTimer();
+ timerId=setInterval(()=>{
+  if(token!==questionToken||questionResolved){stopTimer();return;}
+  timerRemaining=Math.max(0,timerRemaining-1);
+  $("quiz-timer").textContent=timerRemaining;
+  if(timerRemaining===0)resolveQuestion(false,"Time's up!");
+ },1000);
+}
 function mainScore(){return bank.filter(s=>s.challenge==="main"&&correctSongIds.has(s.id)).length;}
 function bonusScore(){return bank.filter(s=>s.challenge==="bonus"&&correctSongIds.has(s.id)).length;}
 
@@ -42,7 +56,9 @@ $("wishes-next").onclick=()=>{wishesPageIndex++;renderWishes()};
 document.querySelectorAll("[data-screen]").forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));
 
 function resetGame(){
- stopTimer();stopAudio();sceneIndex=0;dialogueIndex=0;questionIndex=0;correctSongIds=new Set();
+ stopTimer();stopAudio();
+ if(questionTransitionId!==null){clearTimeout(questionTransitionId);questionTransitionId=null;}
+ questionToken++;sceneIndex=0;dialogueIndex=0;questionIndex=0;correctSongIds=new Set();
  skillBindings={};skillUsedThisAttempt=new Set();retryLockedSkills=new Set();challengeAttempt=0;bonusMode=false;mainComplete=false;
  $("dialogue-next").textContent="Continue ▼";$("dialogue-next").onclick=advanceDialogue;
  startScene();
@@ -118,7 +134,10 @@ function activateSkill(id,button){
  }
 }
 function loadQuestion(){
+ questionToken++;
+ const token=questionToken;
  stopTimer();stopAudio();
+ if(questionTransitionId!==null){clearTimeout(questionTransitionId);questionTransitionId=null;}
  if(questionIndex>=activeSongs.length){finishChallenge();return;}
  currentSong=activeSongs[questionIndex];questionResolved=false;secondChanceArmed=false;
  questionMode=Math.random()<0.5?"artist":"title";
@@ -134,18 +153,49 @@ function loadQuestion(){
   const b=document.createElement("button");b.textContent=option;b.dataset.answer=option;
   b.onclick=()=>selectOption(option,b);options.append(b);
  });
- renderSkills();playCurrentClip();
- timerRemaining=bonusMode?10:20;$("quiz-timer").textContent=timerRemaining;
- timerId=setInterval(()=>{timerRemaining--;$("quiz-timer").textContent=timerRemaining;if(timerRemaining<=0)resolveQuestion(false,"Time's up!");},1000);
+ const quizScreen=$("quiz-screen");
+ const quizCharacter=$("quiz-character");
+ const isFinalChallenge=!bonusMode&&sceneIndex===story.length-1;
+ quizScreen.classList.toggle("final-challenge",isFinalChallenge);
+ if(quizCharacter){
+  quizCharacter.src=isFinalChallenge?story[sceneIndex].character:"";
+  quizCharacter.alt=isFinalChallenge?story[sceneIndex].id:"";
+  quizCharacter.hidden=!isFinalChallenge;
+ }
+ renderSkills();
+ timerRemaining=bonusMode?10:20;
+ $("quiz-timer").textContent=timerRemaining;
+ startQuestionTimer(token);
+ playCurrentClip(token);
 }
-function playCurrentClip(){
- const audio=$("quiz-audio");audio.pause();audio.src=currentSong.audio;
- audio.onloadedmetadata=()=>{audio.currentTime=currentSong.clip_start_seconds;audio.play().then(()=>$("audio-status").textContent="Playing clip").catch(()=>$("audio-status").textContent="Press “Replay clip” if playback is blocked");};
- audio.ontimeupdate=()=>{if(audio.currentTime>=currentSong.clip_end_seconds){audio.pause();}};
- audio.onerror=()=>$("audio-status").textContent="Audio could not load — check the file path";
- audio.load();$("audio-status").textContent="Loading audio…";
+function playCurrentClip(token){
+ const audio=$("quiz-audio");
+ const song=currentSong;
+ let playbackStarted=false;
+ audio.pause();
+ audio.removeAttribute("src");
+ audio.load();
+ audio.src=song.audio;
+ $("audio-status").textContent="Loading audio…";
+ const startPlayback=()=>{
+  if(playbackStarted||token!==questionToken||questionResolved||currentSong!==song)return;
+  playbackStarted=true;
+  try{audio.currentTime=song.clip_start_seconds||0;}catch(e){}
+  const playback=audio.play();
+  if(playback&&typeof playback.then==="function"){
+   playback.then(()=>{if(token===questionToken&&!questionResolved)$("audio-status").textContent="Playing clip";})
+    .catch(()=>{if(token===questionToken&&!questionResolved)$("audio-status").textContent="Audio playback was blocked by the browser";});
+  }
+ };
+ audio.onloadedmetadata=startPlayback;
+ audio.oncanplay=()=>{if(audio.readyState>=2&&audio.currentTime<(song.clip_start_seconds||0))startPlayback();};
+ audio.ontimeupdate=()=>{
+  if(token!==questionToken||questionResolved)return;
+  if(audio.currentTime>=song.clip_end_seconds){audio.pause();audio.ontimeupdate=null;}
+ };
+ audio.onerror=()=>{if(token===questionToken)$("audio-status").textContent="Audio could not load — check the file path";};
+ audio.load();
 }
-$("audio-replay").onclick=()=>{if(!currentSong)return;const a=$("quiz-audio");a.currentTime=currentSong.clip_start_seconds;a.play().catch(()=>{});};
 
 function selectOption(value,button){
  if(questionResolved)return;
@@ -164,7 +214,8 @@ function resolveQuestion(correct,message){
  if(correct)correctSongIds.add(currentSong.id);
  $("quiz-feedback").textContent=message;
  [...$("options").querySelectorAll("button")].forEach(b=>b.disabled=true);
- setTimeout(()=>{questionIndex++;loadQuestion();},700);
+ if(questionTransitionId!==null)clearTimeout(questionTransitionId);
+ questionTransitionId=setTimeout(()=>{questionTransitionId=null;questionIndex++;loadQuestion();},700);
 }
 function finishChallenge(){
  stopTimer();stopAudio();

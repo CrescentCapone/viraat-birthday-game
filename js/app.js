@@ -36,7 +36,6 @@ function renderWishes(){
  items.forEach(w=>{const card=document.createElement("article");card.className="wish-card";const h=document.createElement("h3");h.textContent="Happy Birthday!";const p=document.createElement("p");p.textContent=w.message;const f=document.createElement("footer");f.textContent="from: "+w.from;card.append(h,p,f);grid.append(card);});
  $("wishes-page").textContent=`Page ${wishPage+1} of ${pages}`;$("wishes-prev").disabled=wishPage===0;$("wishes-next").disabled=wishPage>=pages-1;
 }
-let wishPage=0;
 $("wishes-button").onclick=()=>{wishPage=0;renderWishes();showScreen("wishes-screen")};
 $("wishes-prev").onclick=()=>{wishPage=Math.max(0,wishPage-1);renderWishes()};
 $("wishes-next").onclick=()=>{wishPage++;renderWishes()};
@@ -67,7 +66,12 @@ function showDialogue(){
 function advanceDialogue(){dialogueIndex++;showDialogue();}
 $("dialogue-next").onclick=advanceDialogue;
 
-function songsForScene(){const name=story[sceneIndex].id;return bank.filter(s=>s.challenge==="main"&&s.submitted_by===name);}
+function songsForScene(){
+ const sceneId=story[sceneIndex].id;
+ const ownerAliases={"TsukimiEiko":"Tsukimi Eiko"};
+ const owner=ownerAliases[sceneId]||sceneId;
+ return bank.filter(s=>s.challenge==="main"&&s.submitted_by===owner);
+}
 function skillScope(){return bonusMode?"bonus":`scene-${sceneIndex}`;}
 function startChallenge(){
  activeSongs=songsForScene();questionIndex=0;challengeAttempt++;

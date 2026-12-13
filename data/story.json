@@ -1,5 +1,4 @@
 {
-  "note": "Temporary prototype dialogue. Replace these lines with the user's final story when supplied.",
   "scenes": [
     {
       "id": "MitsukiHimeka",
@@ -8,16 +7,100 @@
       "pass_required": 3,
       "lines": [
         [
+          "Narration",
+          "The screen fades in. A quiet landscape in Fontaine. viraat_pirate slowly opens his eyes."
+        ],
+        [
           "viraat_pirate",
           "...Where am I?"
         ],
         [
           "Mr_Libra",
-          "You're finally awake."
+          "You're finally awake!"
+        ],
+        [
+          "viraat_pirate",
+          "Mr_Libra? What happened? Where are we? How did we get here?"
+        ],
+        [
+          "Mr_Libra",
+          "Your guess is as good as mine. This is probably one of unc's games. I also found Barrycade and MitsukiHimeka here. Barry will join us later, apparently in ten minutes."
+        ],
+        [
+          "Mr_Libra",
+          "Anyway, let's go meet MitsukiHimeka. She might know a way out of this anomalous realm."
+        ],
+        [
+          "viraat_pirate",
+          "What's an anomalous realm?"
+        ],
+        [
+          "Mr_Libra",
+          "I don't know either."
+        ],
+        [
+          "Narration",
+          "The group makes their way towards MitsukiHimeka."
         ],
         [
           "MitsukiHimeka",
-          "Welcome! Before I can help you, you'll have to take my music challenge."
+          "Ah, visitors! I've been expecting you."
+        ],
+        [
+          "Mr_Libra",
+          "We're looking for a way out of here. Do you know anything?"
+        ],
+        [
+          "MitsukiHimeka",
+          "Well, I know a person who knows a person who knows a person who knows a person who knows how to exit from here."
+        ],
+        [
+          "viraat_pirate",
+          "That's... a lot of people."
+        ],
+        [
+          "MitsukiHimeka",
+          "Don't worry. It's a perfectly reliable source."
+        ],
+        [
+          "Mr_Libra",
+          "And how do we find this person?"
+        ],
+        [
+          "MitsukiHimeka",
+          "But first, you'll have to finish my challenge!"
+        ]
+      ],
+      "success": [
+        [
+          "MitsukiHimeka",
+          "Impressive! You have quite the musical knowledge."
+        ],
+        [
+          "MitsukiHimeka",
+          "You'll find R-unknown in Liyue."
+        ],
+        [
+          "MitsukiHimeka",
+          "To reach there from here, just take a left, then a right, then a left, then a right, and finally a left."
+        ],
+        [
+          "viraat_pirate",
+          "That's oddly specific."
+        ],
+        [
+          "MitsukiHimeka",
+          "Safe travels!"
+        ],
+        [
+          "Narration",
+          "The group departs for Liyue."
+        ]
+      ],
+      "fail": [
+        [
+          "MitsukiHimeka",
+          "Oh dear. Perhaps you need a little more practice. The scene will restart from the beginning."
         ]
       ]
     },
@@ -28,8 +111,68 @@
       "pass_required": 3,
       "lines": [
         [
+          "Narration",
+          "The group arrives in Liyue and finds R-unknown."
+        ],
+        [
           "R-unknown",
-          "Looking for a way out? Then let's see how well you know your music."
+          "Good day! How can I help you all today?"
+        ],
+        [
+          "viraat_pirate",
+          "You can help by making a profile—"
+        ],
+        [
+          "R-unknown",
+          "DON'T FINISH THAT SENTENCE!"
+        ],
+        [
+          "Mr_Libra",
+          "We're looking for a way out of this place."
+        ],
+        [
+          "R-unknown",
+          "Oh, you've come to the right place! I know a person who knows a person who knows a person who knows how to exit from here."
+        ],
+        [
+          "viraat_pirate",
+          "Another one?"
+        ],
+        [
+          "Mr_Libra",
+          "At this point, I'm starting to think this is how the entire realm operates."
+        ],
+        [
+          "R-unknown",
+          "But first, you'll have to finish my challenge!"
+        ]
+      ],
+      "success": [
+        [
+          "R-unknown",
+          "Great job, guys! You certainly know your music."
+        ],
+        [
+          "R-unknown",
+          "You'll find Tsukimi Eiko in Hethereau."
+        ],
+        [
+          "R-unknown",
+          "From here, just take a left, then a right, then a left, then a right, and finally a left."
+        ],
+        [
+          "Mr_Libra",
+          "...Of course."
+        ],
+        [
+          "Narration",
+          "The group heads towards Hethereau."
+        ]
+      ],
+      "fail": [
+        [
+          "R-unknown",
+          "Looks like you need to brush up on your music knowledge! The scene will restart from the beginning."
         ]
       ]
     },
@@ -40,8 +183,138 @@
       "pass_required": 3,
       "lines": [
         [
-          "TsukimiEiko",
-          "A new challenger! Let's make this interesting."
+          "Narration",
+          "The group arrives in Hethereau."
+        ],
+        [
+          "Narration",
+          "Suddenly, Barrycade appears."
+        ],
+        [
+          "Mr_Libra",
+          "You're late. It's been eleven minutes now."
+        ],
+        [
+          "Barrycade",
+          "You know, I'm something of a Master Procrastinator myself."
+        ],
+        [
+          "Mr_Libra",
+          "Stop slacking, Barry."
+        ],
+        [
+          "Narration",
+          "The group continues walking when they hear a familiar sound coming from nearby."
+        ],
+        [
+          "Mr_Libra",
+          "Wait... Is that Yorushika?"
+        ],
+        [
+          "viraat_pirate",
+          "Looks like they're doing a live performance."
+        ],
+        [
+          "Barrycade",
+          "Should we go watch it?"
+        ],
+        {
+          "type": "choice",
+          "speaker": "Choice",
+          "prompt": "A familiar sound drifts through Hethereau. What should the group do?",
+          "options": [
+            {
+              "label": "Watch the Yorushika live performance",
+              "repeatChoice": true,
+              "lines": [
+                [
+                  "Narration",
+                  "The group heads towards the concert entrance."
+                ],
+                [
+                  "Clanker",
+                  "YOU SHALL NOT PASS! Unless, of course, you have tickets."
+                ],
+                [
+                  "Barrycade",
+                  "We don't have any tickets..."
+                ],
+                [
+                  "Clanker",
+                  "Tough luck."
+                ],
+                [
+                  "Narration",
+                  "The group awkwardly retreats."
+                ]
+              ]
+            },
+            {
+              "label": "Search for Tsukimi Eiko",
+              "lines": [
+                [
+                  "Narration",
+                  "The group continues searching and eventually finds Tsukimi Eiko."
+                ],
+                [
+                  "Mr_Libra",
+                  "So, are you unc or Frebby?"
+                ],
+                [
+                  "Tsukimi Eiko",
+                  "Who? I'm Tsukimi Eiko."
+                ],
+                [
+                  "Mr_Libra",
+                  "Alright, I guess."
+                ],
+                [
+                  "viraat_pirate",
+                  "We're looking for a way out of this anomalous realm."
+                ],
+                [
+                  "Tsukimi Eiko",
+                  "Oh, you've come to the right place! I know a person who knows a person who knows how to exit from here."
+                ],
+                [
+                  "Barrycade",
+                  "Let me guess. We have to finish a challenge first?"
+                ],
+                [
+                  "Tsukimi Eiko",
+                  "Exactly!"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "success": [
+        [
+          "Tsukimi Eiko",
+          "Nice work, you guys! Your musical knowledge is impressive."
+        ],
+        [
+          "Tsukimi Eiko",
+          "You'll find pigdestroyer in Amphoreus."
+        ],
+        [
+          "Tsukimi Eiko",
+          "To get there, just take a left, then a right, then a left, then a right, and finally a left."
+        ],
+        [
+          "Mr_Libra",
+          "I'm beginning to notice a pattern."
+        ],
+        [
+          "Narration",
+          "The group departs for Amphoreus."
+        ]
+      ],
+      "fail": [
+        [
+          "Tsukimi Eiko",
+          "Hmm, not quite there yet. Give it another try! The scene will restart from the beginning."
         ]
       ]
     },
@@ -52,8 +325,84 @@
       "pass_required": 3,
       "lines": [
         [
+          "Narration",
+          "The group arrives in Amphoreus and finds pigdestroyer."
+        ],
+        [
+          "Barrycade",
+          "'Sup, Mikey!"
+        ],
+        [
           "pigdestroyer",
-          "You made it this far. Now prove it wasn't luck."
+          "Good day to y'all too!"
+        ],
+        [
+          "pigdestroyer",
+          "I already know why you're here. You're looking for the exit, aren't you?"
+        ],
+        [
+          "viraat_pirate",
+          "That's right."
+        ],
+        [
+          "pigdestroyer",
+          "Well, as luck would have it, I'm the person who knows the person who knows how to exit from here!"
+        ],
+        [
+          "Mr_Libra",
+          "Thanks for saving us some time. So, who's this person?"
+        ],
+        [
+          "pigdestroyer",
+          "EXCUSE YOU!"
+        ],
+        [
+          "pigdestroyer",
+          "First, you have to clear my challenge!"
+        ],
+        [
+          "Barrycade",
+          "Here we go again..."
+        ]
+      ],
+      "success": [
+        [
+          "pigdestroyer",
+          "Excellent! You guys certainly have knowledge of good music. I like that!"
+        ],
+        [
+          "pigdestroyer",
+          "Now, for your reward. The person you're looking for is Dhruvik. You'll find him in Fontaine."
+        ],
+        [
+          "Barrycade",
+          "Seriously?"
+        ],
+        [
+          "pigdestroyer",
+          "Yes! To reach there—"
+        ],
+        [
+          "Mr_Libra",
+          "From here, we'll have to take a left, then a right, then a left, then a right, and finally a left."
+        ],
+        [
+          "pigdestroyer",
+          "YES! THAT IS CORRECT! HOW DID YOU KNOW?!"
+        ],
+        [
+          "Barrycade",
+          "I guess this is just how this place works."
+        ],
+        [
+          "Narration",
+          "The group heads back to Fontaine."
+        ]
+      ],
+      "fail": [
+        [
+          "pigdestroyer",
+          "Come on! I expected better musical knowledge from you! The scene will restart from the beginning."
         ]
       ]
     },
@@ -64,8 +413,108 @@
       "pass_required": 4,
       "lines": [
         [
+          "Narration",
+          "The group returns to Fontaine."
+        ],
+        [
+          "Narration",
+          "They encounter another familiar face: unfeigned-n."
+        ],
+        [
+          "viraat_pirate",
+          "Wait... Is that you, nerdyy?"
+        ],
+        [
+          "Barrycade",
+          "PARTNER!"
+        ],
+        [
+          "unfeigned-n",
+          "Hello, everyone. Guess we all got caught up in one of unc's games."
+        ],
+        [
+          "Mr_Libra",
+          "Apparently, yes. We're looking for a way out."
+        ],
+        [
+          "Narration",
+          "The group eventually finds Dhruvik."
+        ],
+        [
           "Dhruvik",
-          "The final challenge. You need four correct answers. Don't disappoint me."
+          "EEK! MR_LIBRA!!"
+        ],
+        [
+          "Mr_Libra",
+          "I like that fear on your face."
+        ],
+        [
+          "Dhruvik",
+          "What brings you all here?"
+        ],
+        [
+          "Barrycade",
+          "We came looking for the exit, lil bro."
+        ],
+        [
+          "Dhruvik",
+          "Oh! I have the key you're looking for."
+        ],
+        [
+          "Mr_Libra",
+          "Finally! Some progress!"
+        ],
+        [
+          "Dhruvik",
+          "But you can't have it unless you clear my challenge!"
+        ],
+        [
+          "Barrycade",
+          "I knew it."
+        ]
+      ],
+      "success": [
+        [
+          "Dhruvik",
+          "IMPOSSIBLE! HOW DID YOU KNOW?!"
+        ],
+        [
+          "Dhruvik",
+          "Anyways, here's the key."
+        ],
+        [
+          "Narration",
+          "Dhruvik hands over the mysterious key."
+        ],
+        [
+          "viraat_pirate",
+          "How do we use it?"
+        ],
+        [
+          "Dhruvik",
+          "I don't know the details, but from here, you have to take a left, then a right—"
+        ],
+        [
+          "Mr_Libra",
+          "Then a left, then a right, and finally a left. Yeah, we know."
+        ],
+        [
+          "Dhruvik",
+          "EEK! WHY DO YOU SOUND ANGRY?!"
+        ],
+        [
+          "Dhruvik",
+          "Anyways, cya later. GGs!"
+        ],
+        [
+          "Narration",
+          "The group now has everything they need to find the exit."
+        ]
+      ],
+      "fail": [
+        [
+          "Dhruvik",
+          "IMPOSSIBLE! You can't even clear my challenge?! The scene will restart from the beginning."
         ]
       ]
     }

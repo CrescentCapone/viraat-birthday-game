@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const screens = ["title-screen","wishes-screen","story-screen","quiz-screen","result-screen"];
 const ASSET = "assets/";
-let bank=[], wishes=[], story=[], wishPage=0;
+let bank=[], wishes=[], story=[], wishesPageIndex=0;
 let sceneIndex=0, dialogueIndex=0, questionIndex=0, activeSongs=[], currentSong=null;
 let timerId=null, timerRemaining=20, questionMode="artist", questionResolved=false, secondChanceArmed=false;
 let correctSongIds=new Set(), skillBindings={}, skillUsedThisAttempt=new Set(), retryLockedSkills=new Set(), challengeAttempt=0;
@@ -32,13 +32,13 @@ async function init(){
 function renderWishes(){
  const grid=$("wishes-grid");grid.innerHTML="";
  if(wishes.length===0){const empty=document.createElement("article");empty.className="wish-card";empty.innerHTML="<h3>Birthday wishes are on their way!</h3><p>New messages from friends will appear here.</p>";grid.append(empty);$("wishes-page").textContent="No messages yet";$("wishes-prev").disabled=true;$("wishes-next").disabled=true;return;}
- const pages=Math.max(1,Math.ceil(wishes.length/4));const items=wishes.slice(wishPage*4,wishPage*4+4);
+ const pages=Math.max(1,Math.ceil(wishes.length/4));const items=wishes.slice(wishesPageIndex*4,wishesPageIndex*4+4);
  items.forEach(w=>{const card=document.createElement("article");card.className="wish-card";const h=document.createElement("h3");h.textContent="Happy Birthday!";const p=document.createElement("p");p.textContent=w.message;const f=document.createElement("footer");f.textContent="from: "+w.from;card.append(h,p,f);grid.append(card);});
- $("wishes-page").textContent=`Page ${wishPage+1} of ${pages}`;$("wishes-prev").disabled=wishPage===0;$("wishes-next").disabled=wishPage>=pages-1;
+ $("wishes-page").textContent=`Page ${wishesPageIndex+1} of ${pages}`;$("wishes-prev").disabled=wishesPageIndex===0;$("wishes-next").disabled=wishesPageIndex>=pages-1;
 }
-$("wishes-button").onclick=()=>{wishPage=0;renderWishes();showScreen("wishes-screen")};
-$("wishes-prev").onclick=()=>{wishPage=Math.max(0,wishPage-1);renderWishes()};
-$("wishes-next").onclick=()=>{wishPage++;renderWishes()};
+$("wishes-button").onclick=()=>{wishesPageIndex=0;renderWishes();showScreen("wishes-screen")};
+$("wishes-prev").onclick=()=>{wishesPageIndex=Math.max(0,wishesPageIndex-1);renderWishes()};
+$("wishes-next").onclick=()=>{wishesPageIndex++;renderWishes()};
 document.querySelectorAll("[data-screen]").forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));
 
 function resetGame(){
